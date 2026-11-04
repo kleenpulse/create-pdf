@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Document title</title>
+    <style>
+      @page {
+        size: A4; /* or: letter */
+        margin: 14mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-print-color-adjust: exact; /* keep backgrounds when a browser binary prints */
+        print-color-adjust: exact;
+      }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+        color: #1a1a1a;
+        font-size: 10pt;
+        line-height: 1.45;
+        margin: 0;
+      }
+      h1 {
+        font-size: 19pt;
+        line-height: 1.2;
+        margin: 0 0 2mm;
+      }
+      h2 {
+        font-size: 11pt;
+        color: #046c4e;
+        margin: 4.5mm 0 1.2mm;
+        break-after: avoid;
+      }
+      p {
+        margin: 0 0 1.5mm;
+      }
+      ul {
+        margin: 0;
+        padding-left: 5mm;
+      }
+      li {
+        margin-bottom: 0.8mm;
+      }
+      a {
+        color: #046c4e;
+      }
+      .subtitle {
+        color: #555;
+        margin: 0 0 6mm;
+      }
+      .page {
+        break-after: page;
+      }
+      /* Text beside one tall screenshot */
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 58mm;
+        gap: 8mm;
+      }
+      /* A row of screenshots */
+      .row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6mm;
+      }
+      figure {
+        margin: 0;
+        break-inside: avoid;
+      }
+      /* Crop a tall screenshot to its top part: the caption must describe only what shows */
+      .frame {
+        border: 1px solid #ccc;
+        border-radius: 4mm;
+        overflow: hidden;
+        height: 128mm;
+      }
+      .frame img {
+        width: 100%;
+        display: block;
+      }
+      figcaption {
+        font-size: 8.5pt;
+        color: #555;
+        margin-top: 2mm;
+      }
+      .note {
+        background: #fff8e1;
+        border: 1px solid #f0d36b;
+        border-radius: 2mm;
+        padding: 3mm 4mm;
+        font-size: 9pt;
+        margin-top: 6mm;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 1.5mm 2mm;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Document title</h1>
+      <p class="subtitle">What this is · who it is for · month year</p>
+      <div class="split">
+        <div>
+          <h2>Section</h2>
+          <p>Text.</p>
+        </div>
+        <figure>
+          <div class="frame"><img src="shots/example.png" alt="" /></div>
+          <figcaption>Describe only what the visible crop shows.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div>
+      <h2>More screenshots</h2>
+      <div class="row">
+        <figure>
+          <div class="frame"><img src="shots/a.png" alt="" /></div>
+          <figcaption>Caption.</figcaption>
+        </figure>
+      </div>
+      <div class="note"><b>About these screenshots.</b> Where, when and from what they were taken; say plainly if any data is sample or synthetic.</div>
+    </div>
+  </body>
+</html>
